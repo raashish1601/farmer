@@ -87,7 +87,7 @@ const Login = () => {
       // Call login function from AuthContext
       const result = await login(formData.phone, formData.password);
 
-      if (result.success) {
+      if (result.success && result.user) {
         toast.success(`Welcome back, ${result.user.name}!`);
         
         // Navigate to appropriate dashboard based on role
@@ -106,40 +106,45 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      {/* Background Pattern */}
+      {/* Animated Background Pattern */}
       <div className="login-background"></div>
 
       {/* Login Container */}
       <div className="login-container">
-        {/* Logo Section */}
-        <div className="login-logo">
-          <div className="logo-icon">🌾</div>
-          <h1 className="app-name">Agri Connect</h1>
-        </div>
+        {/* Header with Logo and Language Toggle */}
+        <div className="login-header">
+          <div className="login-logo">
+            <div className="logo-icon">🌾</div>
+            <h1 className="app-name">Agri Connect</h1>
+          </div>
 
-        {/* Language Toggle */}
-        <button 
-          className="language-toggle"
-          onClick={toggleLanguage}
-          type="button"
-        >
-          {language === 'ta' ? 'English' : 'தமிழ்'}
-        </button>
+          {/* Language Toggle Button */}
+          <button 
+            className="language-toggle-btn"
+            onClick={toggleLanguage}
+            type="button"
+            aria-label="Toggle Language"
+          >
+            {language === 'ta' ? 'தமிழ்' : 'English'}
+          </button>
+        </div>
 
         {/* Login Form */}
         <form className="login-form" onSubmit={handleSubmit}>
-          <h2 className="form-title">{t('auth.loginTitle')}</h2>
-          <p className="form-subtitle">
-            {language === 'ta' 
-              ? 'உங்கள் கணக்கில் உள்நுழைக' 
-              : 'Sign in to your account'
-            }
-          </p>
+          <div className="form-header">
+            <h2 className="form-title">{t('auth.loginTitle')}</h2>
+            <p className="form-subtitle">
+              {language === 'ta' 
+                ? 'உங்கள் கணக்கில் உள்நுழைக' 
+                : 'Sign in to your account'
+              }
+            </p>
+          </div>
 
           {/* Phone Number Input */}
           <div className="form-group">
             <label htmlFor="phone">{t('auth.phone')}</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaPhone className="input-icon" />
               <input
                 type="tel"
@@ -157,7 +162,7 @@ const Login = () => {
           {/* Password Input */}
           <div className="form-group">
             <label htmlFor="password">{t('auth.password')}</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -170,8 +175,9 @@ const Login = () => {
               />
               <button
                 type="button"
-                className="password-toggle"
+                className="password-toggle-icon"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
@@ -181,34 +187,34 @@ const Login = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="submit-btn"
+            className="login-submit-btn"
             disabled={loading}
           >
             {loading ? 'Logging in...' : t('common.login')}
           </button>
 
           {/* Register Link */}
-          <p className="form-footer">
+          <p className="register-link">
             {t('auth.dontHaveAccount')}{' '}
-            <Link to="/register" className="link">
+            <Link to="/register" className="link-text">
               {t('common.register')}
             </Link>
           </p>
         </form>
 
-        {/* Info Section */}
-        <div className="login-info">
-          <div className="info-item">
-            <span className="info-icon">👨‍🌾</span>
-            <span className="info-text">Farmers</span>
+        {/* User Types Info */}
+        <div className="user-types">
+          <div className="user-type-card">
+            <span className="user-type-icon">👨‍🌾</span>
+            <span className="user-type-text">Farmers</span>
           </div>
-          <div className="info-item">
-            <span className="info-icon">🏪</span>
-            <span className="info-text">Buyers</span>
+          <div className="user-type-card">
+            <span className="user-type-icon">🏪</span>
+            <span className="user-type-text">Buyers</span>
           </div>
-          <div className="info-item">
-            <span className="info-icon">👑</span>
-            <span className="info-text">Admins</span>
+          <div className="user-type-card">
+            <span className="user-type-icon">👑</span>
+            <span className="user-type-text">Admins</span>
           </div>
         </div>
       </div>

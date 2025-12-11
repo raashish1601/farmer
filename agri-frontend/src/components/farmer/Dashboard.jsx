@@ -61,7 +61,7 @@ const Dashboard = () => {
       }
     } catch (error) {
       console.error('Error fetching weather:', error);
-      toast.error('Could not fetch weather data');
+      //toast.error('Could not fetch weather data');
     } finally {
       setLoading(false);
     }

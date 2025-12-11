@@ -11,7 +11,7 @@ import '../styles/SplashScreen.css';
  */
 const SplashScreen = () => {
   const navigate = useNavigate();
-  const { language, setLanguage, t } = useLanguage(); // Use setLanguage instead
+  const { language, setLanguage, t } = useLanguage();
   const { isAuthenticated, user } = useAuth();
 
   /**
@@ -29,8 +29,7 @@ const SplashScreen = () => {
    * @param {string} lang - Selected language code
    */
   const handleLanguageSelect = (lang) => {
-    setLanguage(lang); // Use setLanguage directly
-    // Navigate to login after 500ms
+    setLanguage(lang);
     setTimeout(() => {
       navigate('/login');
     }, 500);
@@ -38,66 +37,97 @@ const SplashScreen = () => {
 
   return (
     <div className="splash-screen">
-      {/* Logo Section */}
-      <div className="splash-logo">
-        <div className="logo-icon">🌾</div>
-        <h1 className="app-title">Agri Connect</h1>
-        <p className="app-subtitle">விவசாயிகளுக்கான AI தீர்வு</p>
-        <p className="app-subtitle-en">AI Solution for Farmers</p>
-      </div>
+      {/* Animated Background */}
+      <div className="background-pattern"></div>
+      
+      <div className="splash-container">
+        {/* Header Section */}
+        <header className="splash-header">
+          <div className="logo-container">
+            <div className="logo-icon">🌾</div>
+            <h1 className="brand-name">Agri Connect</h1>
+          </div>
+          <div className="tagline-container">
+            <p className="tagline-tamil">விவசாயிகளுக்கான AI தீர்வு</p>
+            <p className="tagline-english">AI Solution for Farmers</p>
+          </div>
+        </header>
 
-      {/* Language Selection */}
-      <div className="language-selection">
-        <h2 className="selection-title">
-          Select Language / மொழியைத் தேர்ந்தெடுக்கவும்
-        </h2>
+        {/* Main Content */}
+        <main className="main-content">
+          {/* Language Selection Card */}
+          <div className="language-card">
+            <h2 className="card-title">
+              Select Language / மொழியைத் தேர்ந்தெடுக்கவும்
+            </h2>
+            
+            <div className="language-options">
+              {/* Tamil Option */}
+              <button
+                className={`lang-option ${language === 'ta' ? 'selected' : ''}`}
+                onClick={() => handleLanguageSelect('ta')}
+                aria-label="Select Tamil Language"
+              >
+                <div className="lang-icon">🇮🇳</div>
+                <div className="lang-text">
+                  <span className="lang-primary">தமிழ்</span>
+                  <span className="lang-secondary">Tamil</span>
+                </div>
+                <div className="selection-indicator"></div>
+              </button>
 
-        <div className="language-buttons">
-          {/* Tamil Button */}
-          <button
-            className={`language-btn ${language === 'ta' ? 'active' : ''}`}
-            onClick={() => handleLanguageSelect('ta')}
-          >
-            <span className="language-emoji">🇮🇳</span>
-            <span className="language-name">தமிழ்</span>
-            <span className="language-name-en">Tamil</span>
-          </button>
+              {/* English Option */}
+              <button
+                className={`lang-option ${language === 'en' ? 'selected' : ''}`}
+                onClick={() => handleLanguageSelect('en')}
+                aria-label="Select English Language"
+              >
+                <div className="lang-icon">🌐</div>
+                <div className="lang-text">
+                  <span className="lang-primary">English</span>
+                  <span className="lang-secondary">ஆங்கிலம்</span>
+                </div>
+                <div className="selection-indicator"></div>
+              </button>
+            </div>
+          </div>
 
-          {/* English Button */}
-          <button
-            className={`language-btn ${language === 'en' ? 'active' : ''}`}
-            onClick={() => handleLanguageSelect('en')}
-          >
-            <span className="language-emoji">🌐</span>
-            <span className="language-name">English</span>
-            <span className="language-name-en">ஆங்கிலம்</span>
-          </button>
-        </div>
-      </div>
+          {/* Features Grid */}
+          <div className="features-grid">
+            <div className="feature-box">
+              <div className="feature-icon-wrapper">
+                <span className="feature-icon">📊</span>
+              </div>
+              <span className="feature-label">MSP Prediction</span>
+            </div>
+            
+            <div className="feature-box">
+              <div className="feature-icon-wrapper">
+                <span className="feature-icon">🌾</span>
+              </div>
+              <span className="feature-label">Waste Management</span>
+            </div>
+            
+            <div className="feature-box">
+              <div className="feature-icon-wrapper">
+                <span className="feature-icon">🚜</span>
+              </div>
+              <span className="feature-label">Tractor Pooling</span>
+            </div>
+            
+            <div className="feature-box">
+              <div className="feature-icon-wrapper">
+                <span className="feature-icon">👥</span>
+              </div>
+              <span className="feature-label">Community</span>
+            </div>
+          </div>
+        </main>
 
-      {/* Features Highlight */}
-      <div className="features-preview">
-        <div className="feature-item">
-          <span className="feature-icon">📊</span>
-          <span className="feature-text">MSP Prediction</span>
-        </div>
-        <div className="feature-item">
-          <span className="feature-icon">🌾</span>
-          <span className="feature-text">Waste Management</span>
-        </div>
-        <div className="feature-item">
-          <span className="feature-icon">🚜</span>
-          <span className="feature-text">Tractor Pooling</span>
-        </div>
-        <div className="feature-item">
-          <span className="feature-icon">👥</span>
-          <span className="feature-text">Community</span>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="splash-footer">
-        <p>© 2024 Agri Connect. All rights reserved.</p>
+        {/* Footer */}
+        <footer className="splash-footer">
+          <p>© 2024 Agri Connect. All rights reserved.</p>
+        </footer>
       </div>
     </div>
   );

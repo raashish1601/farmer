@@ -18,8 +18,10 @@ const getLocalIPAddress = () => {
   return 'localhost';
 };
 
-// Connect to database
-connectDB();
+// Connect to database (non-blocking - server will start even if DB fails)
+connectDB().catch(err => {
+  console.error('Database connection failed, but server will continue:', err.message);
+});
 
 // Server configuration
 const PORT = config.port;

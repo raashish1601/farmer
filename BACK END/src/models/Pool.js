@@ -29,6 +29,15 @@ const poolSchema = new mongoose.Schema({
       type: String,
       required: true,
       match: [/^\d{6}$/, 'Invalid pincode']
+    },
+    // Coordinates for optimization
+    fromCoordinates: {
+      lat: { type: Number },
+      lng: { type: Number }
+    },
+    toCoordinates: {
+      lat: { type: Number },
+      lng: { type: Number }
     }
   },
   capacity: {
@@ -54,9 +63,47 @@ const poolSchema = new mongoose.Schema({
   costPerFarmer: {
     type: Number
   },
+  // Optimized route data
+  optimizedRoute: {
+    waypoints: [{
+      farmerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      lat: Number,
+      lng: Number,
+      order: Number,
+      distance: Number
+    }],
+    totalDistance: Number,
+    estimatedTime: Number, // in minutes
+    optimizedAt: Date
+  },
+  // Weather check data
+  weatherCheck: {
+    safe: Boolean,
+    condition: String,
+    message: String,
+    recommendation: String,
+    checkedAt: Date,
+    details: {
+      rain: String,
+      windSpeed: String,
+      visibility: String,
+      temperature: String
+    }
+  },
+  // Cost splitting using Shapley value
+  costDistribution: {
+    type: Map,
+    of: Number // farmerId -> cost
+  },
+  // Clustering data
+  clusterId: String,
+  clusterGroup: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  }],
   status: {
     type: String,
-    enum: ['Open', 'Full', 'Completed', 'Cancelled'],
+    enum: ['Open', 'Full', 'Completed', 'Cancelled', 'WeatherBlocked'],
     default: 'Open'
   },
   notes: {

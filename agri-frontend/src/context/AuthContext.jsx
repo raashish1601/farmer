@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }) => {
         // Update state
         setUser(userData);
         
-        return { success: true };
+        return { success: true,user: userData };
       }
     } catch (error) {
       return {

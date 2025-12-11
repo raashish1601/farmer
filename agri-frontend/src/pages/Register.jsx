@@ -55,38 +55,31 @@ const Register = () => {
    * Validate form data
    */
   const validateForm = () => {
-    // Name validation
     if (formData.name.trim().length < 2) {
       toast.error('Name must be at least 2 characters');
       return false;
     }
-    // Phone validation
     const phoneRegex = /^[6-9]\d{9}$/;
     if (!phoneRegex.test(formData.phone)) {
       toast.error('Please enter a valid 10-digit phone number');
       return false;
     }
-    // Password validation
     if (formData.password.length < 6) {
       toast.error('Password must be at least 6 characters');
       return false;
     }
-    // Password match validation
     if (formData.password !== formData.confirmPassword) {
       toast.error('Passwords do not match');
       return false;
     }
-    // District validation
     if (!formData.district.trim()) {
       toast.error('District is required');
       return false;
     }
-    // Village validation for farmers
     if (formData.role === 'farmer' && !formData.village.trim()) {
       toast.error('Village is required for farmers');
       return false;
     }
-    // Pincode validation
     const pincodeRegex = /^\d{6}$/;
     if (!pincodeRegex.test(formData.pincode)) {
       toast.error('Please enter a valid 6-digit pincode');
@@ -108,7 +101,6 @@ const Register = () => {
     setLoading(true);
 
     try {
-      // Prepare registration data
       const registrationData = {
         name: formData.name.trim(),
         phone: formData.phone,
@@ -122,12 +114,10 @@ const Register = () => {
         preferredLanguage: formData.preferredLanguage,
       };
 
-      // Call register function from AuthContext
       const result = await register(registrationData);
 
       if (result.success && result.user && result.user.name && result.user.role) {
         toast.success(`Welcome, ${result.user.name}!`);
-        // Navigate to appropriate dashboard
         const dashboardPath = `/${result.user.role}/dashboard`;
         navigate(dashboardPath);
       } else {
@@ -148,35 +138,40 @@ const Register = () => {
 
       {/* Register Container */}
       <div className="register-container">
-        {/* Logo Section */}
-        <div className="register-logo">
-          <div className="logo-icon">🌾</div>
-          <h1 className="app-name">Agri Connect</h1>
-        </div>
+        {/* Header with Logo and Language Toggle */}
+        <div className="register-header">
+          <div className="register-logo">
+            <div className="logo-icon">🌾</div>
+            <h1 className="app-name">Agri Connect</h1>
+          </div>
 
-        {/* Language Toggle */}
-        <button 
-          className="language-toggle"
-          onClick={toggleLanguage}
-          type="button"
-        >
-          {language === 'ta' ? 'English' : 'தமிழ்'}
-        </button>
+          {/* Language Toggle */}
+          <button 
+            className="language-toggle-btn"
+            onClick={toggleLanguage}
+            type="button"
+            aria-label="Toggle Language"
+          >
+            {language === 'ta' ? 'தமிழ்' : 'English'}
+          </button>
+        </div>
 
         {/* Register Form */}
         <form className="register-form" onSubmit={handleSubmit}>
-          <h2 className="form-title">{t('auth.registerTitle')}</h2>
-          <p className="form-subtitle">
-            {language === 'ta' 
-              ? 'புதிய கணக்கை உருவாக்கவும்' 
-              : 'Create your new account'
-            }
-          </p>
+          <div className="form-header">
+            <h2 className="form-title">{t('auth.registerTitle')}</h2>
+            <p className="form-subtitle">
+              {language === 'ta' 
+                ? 'புதிய கணக்கை உருவாக்கவும்' 
+                : 'Create your new account'
+              }
+            </p>
+          </div>
 
           {/* Name Input */}
           <div className="form-group">
             <label htmlFor="name">{t('auth.name')}</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaUser className="input-icon" />
               <input
                 type="text"
@@ -193,7 +188,7 @@ const Register = () => {
           {/* Phone Number Input */}
           <div className="form-group">
             <label htmlFor="phone">{t('auth.phone')}</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaPhone className="input-icon" />
               <input
                 type="tel"
@@ -226,9 +221,9 @@ const Register = () => {
 
           {/* Two Column Layout for Location */}
           <div className="form-row">
-            <div className="form-group">
+            <div className="form-group form-group-inline">
               <label htmlFor="district">{t('auth.district')}</label>
-              <div className="input-with-icon">
+              <div className="input-wrapper">
                 <FaMapMarkerAlt className="input-icon" />
                 <input
                   type="text"
@@ -242,7 +237,7 @@ const Register = () => {
               </div>
             </div>
 
-            <div className="form-group">
+            <div className="form-group form-group-inline">
               <label htmlFor="pincode">{t('auth.pincode')}</label>
               <input
                 type="text"
@@ -252,6 +247,7 @@ const Register = () => {
                 onChange={handleChange}
                 placeholder="6-digit pincode"
                 maxLength="6"
+                className="input-field"
                 required
               />
             </div>
@@ -268,6 +264,7 @@ const Register = () => {
                 value={formData.village}
                 onChange={handleChange}
                 placeholder="Village name"
+                className="input-field"
                 required
               />
             </div>
@@ -276,7 +273,7 @@ const Register = () => {
           {/* Password Input */}
           <div className="form-group">
             <label htmlFor="password">{t('auth.password')}</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -289,8 +286,9 @@ const Register = () => {
               />
               <button
                 type="button"
-                className="password-toggle"
+                className="password-toggle-icon"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
@@ -300,7 +298,7 @@ const Register = () => {
           {/* Confirm Password Input */}
           <div className="form-group">
             <label htmlFor="confirmPassword">Confirm Password</label>
-            <div className="input-with-icon">
+            <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
@@ -313,8 +311,9 @@ const Register = () => {
               />
               <button
                 type="button"
-                className="password-toggle"
+                className="password-toggle-icon"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
               >
                 {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
@@ -325,7 +324,7 @@ const Register = () => {
           <div className="form-group">
             <label>Preferred Language</label>
             <div className="language-options">
-              <label className="radio-label">
+              <label className="radio-option">
                 <input
                   type="radio"
                   name="preferredLanguage"
@@ -333,9 +332,9 @@ const Register = () => {
                   checked={formData.preferredLanguage === 'ta'}
                   onChange={handleChange}
                 />
-                <span>தமிழ் (Tamil)</span>
+                <span className="radio-text">தமிழ் (Tamil)</span>
               </label>
-              <label className="radio-label">
+              <label className="radio-option">
                 <input
                   type="radio"
                   name="preferredLanguage"
@@ -343,7 +342,7 @@ const Register = () => {
                   checked={formData.preferredLanguage === 'en'}
                   onChange={handleChange}
                 />
-                <span>English</span>
+                <span className="radio-text">English</span>
               </label>
             </div>
           </div>
@@ -351,16 +350,16 @@ const Register = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="submit-btn"
+            className="register-submit-btn"
             disabled={loading}
           >
             {loading ? 'Creating Account...' : t('common.register')}
           </button>
 
           {/* Login Link */}
-          <p className="form-footer">
+          <p className="login-link">
             {t('auth.alreadyHaveAccount')}{' '}
-            <Link to="/login" className="link">
+            <Link to="/login" className="link-text">
               {t('common.login')}
             </Link>
           </p>
